@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netsukeru - Japanese Network Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="theme-toggle">
+        <button id="darkModeToggle" class="btn-icon" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="sakura-pattern"></div>
+            <h1>Netsukeru <span class="jp-sub">Calculator</span></h1>
+            <p class="subtitle">Network Calculator</p>
+        </header>
+
+        <!-- IP Detection Card -->
+        <section class="card ip-detection">
+            <h2><i class="fas fa-search"></i> IP Address Detector</h2>
+            <div class="input-group">
+                <label for="ipInput">Masukkan IP Address:</label>
+                <input type="text" id="ipInput" placeholder="Contoh: 192.168.1.0" class="input-field">
+                <button id="detectIPBtn" class="btn-primary">Deteksi IP <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div id="ipInfo" class="info-box"></div>
+        </section>
+
+        <!-- Mode Selector -->
+        <section class="card mode-selector">
+            <h2><i class="fas fa-calculator"></i> Mode Perhitungan</h2>
+            <div class="mode-buttons">
+                <button id="modeHostBtn" class="btn-mode active">Berdasarkan Jumlah Host</button>
+                <button id="modeSubnetBtn" class="btn-mode">Berdasarkan Jumlah Subnet</button>
+            </div>
+        </section>
+
+        <!-- Input Section (Host Mode) -->
+        <section id="hostMode" class="card input-section active-mode">
+            <h3><i class="fas fa-users"></i> Mode Host</h3>
+            <div class="input-group">
+                <label for="hostIP">IP Address:</label>
+                <input type="text" id="hostIP" placeholder="Contoh: 192.168.1.0" class="input-field">
+            </div>
+            <div class="input-group">
+                <label for="hostCount">Jumlah Host yang Dibutuhkan:</label>
+                <input type="number" id="hostCount" placeholder="Contoh: 50" min="1" class="input-field">
+            </div>
+            <button id="calculateHostBtn" class="btn-primary">Hitung <i class="fas fa-calculator"></i></button>
+        </section>
+
+        <!-- Input Section (Subnet Mode) -->
+        <section id="subnetMode" class="card input-section">
+            <h3><i class="fas fa-network-wired"></i> Mode Subnet</h3>
+            <div class="input-group">
+                <label for="subnetIP">IP Address:</label>
+                <input type="text" id="subnetIP" placeholder="Contoh: 192.168.1.0" class="input-field">
+            </div>
+            <div class="input-group">
+                <label for="subnetCount">Jumlah Subnet yang Diinginkan:</label>
+                <input type="number" id="subnetCount" placeholder="Contoh: 4" min="1" class="input-field">
+            </div>
+            <button id="calculateSubnetBtn" class="btn-primary">Hitung <i class="fas fa-calculator"></i></button>
+        </section>
+
+        <!-- Result Section -->
+        <section id="resultSection" class="card result-section">
+            <h2><i class="fas fa-chart-bar"></i> Hasil Perhitungan</h2>
+            <div id="resultContent" class="result-content"></div>
+        </section>
+
+        <!-- Additional Tools -->
+        <section class="card tools-section">
+            <h2><i class="fas fa-tools"></i> Tools Tambahan</h2>
+            <div class="tools-grid">
+                <div class="tool-item">
+                    <label>CIDR to Subnet Mask:</label>
+                    <div class="tool-input">
+                        <input type="text" id="cidrInput" placeholder="/24" class="input-field small">
+                        <button id="cidrToMaskBtn" class="btn-small">Convert</button>
+                    </div>
+                    <div id="cidrResult" class="tool-result"></div>
+                </div>
+                <div class="tool-item">
+                    <label>Subnet Mask to CIDR:</label>
+                    <div class="tool-input">
+                        <input type="text" id="maskInput" placeholder="255.255.255.0" class="input-field small">
+                        <button id="maskToCidrBtn" class="btn-small">Convert</button>
+                    </div>
+                    <div id="maskResult" class="tool-result"></div>
+                </div>
+                <div class="tool-item">
+                    <label>IP to Binary:</label>
+                    <div class="tool-input">
+                        <input type="text" id="ipBinaryInput" placeholder="192.168.1.1" class="input-field small">
+                        <button id="ipToBinaryBtn" class="btn-small">Convert</button>
+                    </div>
+                    <div id="ipBinaryResult" class="tool-result"></div>
+                </div>
+                <div class="tool-item">
+                    <label>Binary to IP:</label>
+                    <div class="tool-input">
+                        <input type="text" id="binaryInput" placeholder="11000000.10101000.00000001.00000001" class="input-field small">
+                        <button id="binaryToIpBtn" class="btn-small">Convert</button>
+                    </div>
+                    <div id="binaryResult" class="tool-result"></div>
+                </div>
+                <div class="tool-item">
+                    <label>Wildcard Mask:</label>
+                    <div class="tool-input">
+                        <input type="text" id="wildcardInput" placeholder="255.255.255.0" class="input-field small">
+                        <button id="wildcardBtn" class="btn-small">Hitung</button>
+                    </div>
+                    <div id="wildcardResult" class="tool-result"></div>
+                </div>
+                <div class="tool-item">
+                    <label>Private/Public Check:</label>
+                    <div class="tool-input">
+                        <input type="text" id="privateInput" placeholder="8.8.8.8" class="input-field small">
+                        <button id="privateBtn" class="btn-small">Check</button>
+                    </div>
+                    <div id="privateResult" class="tool-result"></div>
+                </div>
+            </div>
+            <div class="reset-container">
+                <button id="resetBtn" class="btn-secondary"><i class="fas fa-undo-alt"></i> Reset Semua</button>
+            </div>
+        </section>
+
+        <!-- Educational Section -->
+        <section class="card education-section">
+            <h2><i class="fas fa-graduation-cap"></i> 📘 Cara Menghitung Subnetting</h2>
+            <div class="education-content">
+                <div class="edu-item">
+                    <h4>Rumus Dasar Subnetting:</h4>
+                    <ul>
+                        <li><strong>Jumlah Host:</strong> 2<sup>n</sup> - 2, dimana n = jumlah bit host</li>
+                        <li><strong>Jumlah Subnet:</strong> 2<sup>m</sup>, dimana m = jumlah bit yang dipinjam</li>
+                        <li><strong>Blok Subnet:</strong> 256 - subnet mask oktet terakhir</li>
+                    </ul>
+                </div>
+                <div class="edu-item">
+                    <h4>Langkah-langkah Menghitung:</h4>
+                    <ol>
+                        <li>Tentukan kelas IP (A/B/C)</li>
+                        <li>Tentukan kebutuhan (host/subnet)</li>
+                        <li>Cari 2<sup>n</sup> yang >= kebutuhan</li>
+                        <li>Hitung bit host/subnet yang diperlukan</li>
+                        <li>Tentukan prefix baru</li>
+                        <li>Hitung subnet mask</li>
+                        <li>Tentukan network, broadcast, dan range</li>
+                    </ol>
+                </div>
+                <div class="edu-item">
+                    <h4>Contoh Perhitungan Manual:</h4>
+                    <p>IP: 192.168.1.0/24, butuh 50 host per subnet:</p>
+                    <p>2<sup>n</sup> - 2 >= 50 → 2<sup>6</sup> - 2 = 62 host (n=6)</p>
+                    <p>Bit host = 6, bit subnet = 8-6 = 2</p>
+                    <p>Prefix baru = 24+2 = /26</p>
+                    <p>Subnet mask = 255.255.255.192</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
